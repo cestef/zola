@@ -62,6 +62,11 @@ impl Filter<&str, TeraResult<String>> for MarkdownFilter {
                 (String::new(), String::new(), self.config.default_language.clone())
             });
 
+        let math = self
+            .config
+            .markdown
+            .math_for(None)
+            .map_err(|e| Error::message(format!("Failed to render markdown filter: {e}")))?;
         let context = MarkdownContext {
             tera: &self.tera,
             config: &self.config,
@@ -71,6 +76,7 @@ impl Filter<&str, TeraResult<String>> for MarkdownFilter {
             current_permalink: &current_permalink,
             current_path: &current_path,
             insert_anchor: InsertAnchor::None,
+            math,
         };
 
         let mut html = render_content(value, &context)

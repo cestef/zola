@@ -1,0 +1,27 @@
+[package]
+name = "math"
+version.workspace = true
+edition.workspace = true
+include = ["src/**/*"]
+
+[features]
+default = ["latex", "typst"]
+latex = ["dep:math-core"]
+typst = ["dep:log", "dep:typst", "dep:typst-html"]
+
+[dependencies]
+serde = { workspace = true }
+log = { workspace = true, optional = true }
+math-core = { workspace = true, optional = true }
+typst = { workspace = true, optional = true }
+typst-html = { workspace = true, optional = true }
+
+errors = { workspace = true }
+
+[dev-dependencies]
+criterion = "0.8"
+toml = { workspace = true }
+
+[[bench]]
+name = "engines"
+harness = false

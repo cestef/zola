@@ -1,0 +1,6 @@
+---
+source: components/markdown/tests/math.rs
+expression: "render(\"Inline $E = m c^2$ and a set ${1, dots, n}$.\\n\\n$$\\nmat(1, 0; 0, 1)\\n$$\",\n\"engine = 'typst'\",)"
+---
+<p>Inline <math><mi>𝐸</mi><mo>=</mo><mi>𝑚</mi><msup><mi>𝑐</mi><mn>2</mn></msup></math> and a set <math><mrow><mo>{</mo><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>}</mo></mrow></math>.</p>
+<p><math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></p>

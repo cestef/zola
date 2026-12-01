@@ -8,6 +8,7 @@ use pulldown_cmark_escape::{escape_href, escape_html};
 use regex::{Regex, RegexBuilder};
 
 use errors::{Error, Result, bail};
+use math::{Display, Equation};
 use render::render_anchor_link;
 use utils::net::is_external_link;
 use utils::site::resolve_internal_link;
@@ -695,8 +696,41 @@ impl<'a> State<'a> {
         self.push_html("</ol>\n</section>\n");
     }
 
+    /// Replaces every equation in the output with its MathML, rendering the page in one batch.
+    fn render_math(&mut self, ctx: &MarkdownContext) {
+        let Some(math) = ctx.math else { return };
+        let (positions, equations): (Vec<usize>, Vec<Equation>) = self
+            .output
+            .iter()
+            .enumerate()
+            .filter_map(|(i, event)| match event {
+                Event::InlineMath(source) => {
+                    Some((i, Equation { source: source.as_ref(), display: Display::Inline }))
+                }
+                Event::DisplayMath(source) => {
+                    Some((i, Equation { source: source.as_ref(), display: Display::Block }))
+                }
+                _ => None,
+            })
+            .unzip();
+        if equations.is_empty() {
+            return;
+        }
+        let rendered = match math.render(&equations) {
+            Ok(rendered) => rendered,
+            Err(e) => return self.errors.push(e),
+        };
+        for (i, result) in positions.into_iter().zip(rendered) {
+            match result {
+                Ok(mathml) => self.output[i] = Event::Html(mathml.into()),
+                Err(e) => self.errors.push(Error::msg(format!("{e} in {:?}", ctx.current_path))),
+            }
+        }
+    }
+
     fn finish(mut self, ctx: &MarkdownContext) -> Result<Rendered> {
         self.render_footnotes(ctx);
+        self.render_math(ctx);
         let summary = self.build_summary(ctx);
 
         if !self.errors.is_empty() {
@@ -744,6 +778,7 @@ mod tests {
             current_permalink: "",
             current_path: "",
             insert_anchor: InsertAnchor::None,
+            math: config.markdown.math_for(None).unwrap(),
         }
     }
 

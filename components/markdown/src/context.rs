@@ -16,6 +16,8 @@ pub struct MarkdownContext<'a> {
     pub current_permalink: &'a str,
     pub current_path: &'a str,
     pub insert_anchor: InsertAnchor,
+    /// The math renderer, when this content renders math.
+    pub math: Option<&'a math::Math>,
 }
 
 impl<'a> MarkdownContext<'a> {
@@ -37,6 +39,9 @@ impl<'a> MarkdownContext<'a> {
         }
         if self.config.markdown.github_alerts {
             opts.insert(Options::ENABLE_GFM);
+        }
+        if self.math.is_some() {
+            opts.insert(Options::ENABLE_MATH);
         }
         opts
     }

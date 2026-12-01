@@ -93,6 +93,8 @@ pub struct FrontMatter {
     pub include_in_feeds: Option<bool>,
     /// Whether to hide this page everywhere but still render it
     pub hidden: Option<bool>,
+    /// Whether to render math, overriding `[markdown.math] opt_in`
+    pub math: Option<bool>,
     /// Any extra parameter present in the front matter
     #[serde(default = "default_extra", deserialize_with = "deserialize_extra")]
     pub extra: Value,
@@ -146,6 +148,7 @@ impl Default for FrontMatter {
             in_search_index: None,
             include_in_feeds: None,
             hidden: None,
+            math: None,
             extra: Value::from(Map::new()),
             sort_by: SortBy::None,
             paginate_by: None,

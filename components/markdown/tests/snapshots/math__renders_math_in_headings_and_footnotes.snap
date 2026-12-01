@@ -1,0 +1,9 @@
+---
+source: components/markdown/tests/math.rs
+expression: "render(\"# Euler $e^(i pi)$\\n\\nSee[^1].\\n\\n[^1]: Where $i^2 = -1$.\",\n\"engine = 'typst'\",)"
+---
+<h1 id="euler">Euler <math><msup><mi>𝑒</mi><mrow><mi>𝑖</mi><mi>𝜋</mi></mrow></msup></math></h1>
+<p>See<sup class="footnote-reference"><a href="#1">1</a></sup>.</p>
+<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
+<p>Where <math><msup><mi>𝑖</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>.</p>
+</div>

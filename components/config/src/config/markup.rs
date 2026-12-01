@@ -173,6 +173,8 @@ pub struct Markdown {
     pub insert_anchor_links: InsertAnchor,
     /// Whether to enable GitHub-style alerts
     pub github_alerts: bool,
+    /// Server-side rendering of `$...$` and `$$...$$` math, off when absent
+    pub math: Option<math::Math>,
 }
 
 impl Markdown {
@@ -184,6 +186,17 @@ impl Markdown {
             bail!("External link class '{}' cannot contain quotes", class)
         }
         Ok(())
+    }
+
+    /// The math renderer for content whose front matter says `page`, if it renders math.
+    pub fn math_for(&self, page: Option<bool>) -> Result<Option<&math::Math>> {
+        match &self.math {
+            Some(math) => Ok(Some(math).filter(|m| m.renders(page))),
+            None if page == Some(true) => {
+                bail!("`math = true` needs an engine in `[markdown.math]` of the config")
+            }
+            None => Ok(None),
+        }
     }
 
     pub fn has_external_link_tweaks(&self) -> bool {
@@ -244,6 +257,7 @@ impl Default for Markdown {
             lazy_async_image: false,
             insert_anchor_links: InsertAnchor::None,
             github_alerts: false,
+            math: None,
         }
     }
 }

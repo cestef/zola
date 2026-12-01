@@ -49,6 +49,7 @@ errors = { workspace = true }
 console = { workspace = true }
 utils = { workspace = true }
 # For feature forwarding
+config = { workspace = true }
 link_checker = { workspace = true }
 search = { workspace = true }
 templates = { workspace = true }
@@ -72,6 +73,9 @@ url = { workspace = true }
 same-file = "1"
 
 [features]
+default = ["math-latex", "math-typst"]
+math-latex = ["config/math-latex"]
+math-typst = ["config/math-typst"]
 indexing-zh = ["search/indexing-zh"]
 indexing-ja = ["search/indexing-ja"]
 
@@ -94,6 +98,7 @@ image = { version = "0.25", default-features = true, features = ["avif"] }
 fs-err = "3.2.2"
 lexical-sort = "0.3"
 log = "0.4"
+math-core = "0.9"
 minify-html = "0.18"
 nom-bibtex = "0.6"
 num-format = "0.4"
@@ -112,6 +117,8 @@ sha2 = "0.11"
 slug = "0.1"
 svg_metadata = "0.6"
 tera = {version = "2.0.0", features = ["fast", "glob_fs", "preserve_order"] }
+typst = "0.15"
+typst-html = "0.15"
 time = "0.3"
 toml = "1.2"
 unic-langid = "0.9"
@@ -132,6 +139,7 @@ errors = { path = "components/errors" }
 imageproc = { path = "components/imageproc" }
 link_checker = { path = "components/link_checker" }
 markdown = { path = "components/markdown" }
+math = { path = "components/math" }
 search = { path = "components/search" }
 site = { path = "components/site" }
 templates = { path = "components/templates" }

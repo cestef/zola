@@ -17,9 +17,11 @@ log = { workspace = true }
 errors = { workspace = true }
 utils = { workspace = true }
 config = { workspace = true }
+math = { workspace = true, default-features = false }
 render = { workspace = true }
 
 [dev-dependencies]
+math = { workspace = true }
 templates = { workspace = true }
 insta = { workspace = true }
 criterion = { version = "0.8", features = ["html_reports"] }

@@ -203,6 +203,9 @@ impl Config {
         if let Some(highlight) = config.markdown.highlighting.as_mut() {
             highlight.init(root.as_ref())?;
         }
+        if let Some(math) = config.markdown.math.as_mut() {
+            math.init(root.as_ref())?;
+        }
 
         config.markdown.validate_external_links_class()?;
 

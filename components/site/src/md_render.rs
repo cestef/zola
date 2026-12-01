@@ -96,6 +96,10 @@ pub fn render_page(
         current_permalink: &page.permalink,
         current_path: &page.file.relative,
         insert_anchor,
+        math: config
+            .markdown
+            .math_for(page.meta.math)
+            .with_context(|| format!("Failed to render content of {}", page.file.path.display()))?,
     };
     let res = markdown::render_content(&input, &context)
         .with_context(|| format!("Failed to render content of {}", page.file.path.display()))?;

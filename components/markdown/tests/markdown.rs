@@ -121,6 +121,7 @@ fn can_customise_anchor_template() {
         current_permalink: "",
         current_path: "",
         insert_anchor: InsertAnchor::Right,
+        math: config.markdown.math_for(None).unwrap(),
     };
     let body = render_content("# Hello", &context).unwrap().body;
     insta::assert_snapshot!(body);
@@ -142,6 +143,7 @@ fn can_customise_summary_template() {
         current_permalink: "",
         current_path: "",
         insert_anchor: InsertAnchor::Right,
+        math: config.markdown.math_for(None).unwrap(),
     };
     let summary = render_content("Hello <!-- more --> World!", &context).unwrap().summary.unwrap();
     insta::assert_snapshot!(summary);

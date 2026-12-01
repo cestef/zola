@@ -150,6 +150,10 @@ template = "page.html"
 # When set to `true`, the page will be rendered but will not be included in a section pages/sitemap/search/feeds/etc
 hidden = false
 
+# Whether this content renders math, when an engine is set in `[markdown.math]`.
+# Overrides `opt_in` of that table: `false` leaves the dollar signs as text, `true` renders them on an opt-in site.
+# math =
+
 # The taxonomies for this page. The keys need to be the same as the taxonomy
 # names configured in `zola.toml` and the values are an array of String objects. For example,
 # tags = ["rust", "web"].

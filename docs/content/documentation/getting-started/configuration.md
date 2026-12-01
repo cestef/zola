@@ -214,6 +214,24 @@ data_attr_position = "code"
 # Defaults to `true`
 add_color_scheme = true
 
+# Math rendering configuration (optional), see the math page for more information
+[markdown.math]
+# Which language goes between dollar signs: "latex" or "typst"
+engine = "latex"
+# When true, only pages and sections with `math = true` in their front matter render math
+opt_in = false
+
+
+# Options of the `latex` engine
+[markdown.math.latex]
+# Custom commands, by name without the backslash
+macros = { RR = '\mathbb{R}' }
+
+# Options of the `typst` engine
+[markdown.math.typst]
+# A Typst file, relative to the site root, included before every page's equations
+preamble = "math.typ"
+
 # Configuration of the link checker.
 [link_checker]
 # Skip link checking for external URLs that start with these prefixes

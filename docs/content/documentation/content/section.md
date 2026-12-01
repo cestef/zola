@@ -122,6 +122,10 @@ generate_feeds = false
 # By default it applies to all children of this section but each of them can opt out by setting their own hidden property
 hidden = false
 
+# Whether this content renders math, when an engine is set in `[markdown.math]`.
+# Overrides `opt_in` of that table: `false` leaves the dollar signs as text, `true` renders them on an opt-in site.
+# math =
+
 # Your own data.
 [extra]
 ```
